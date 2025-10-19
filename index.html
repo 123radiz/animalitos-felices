@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animalitos Felices</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #fefefe; }
+  header { background-color: #ffeb3b; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; color: #333; }
+  nav a { margin: 0 10px; text-decoration: none; color: #333; font-weight: bold; }
+  nav a:hover { color: #007bff; }
+  section { padding: 20px; }
+  .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+  .productos img { width: 100%; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
+  .productos img:hover { transform: scale(1.05); }
+  .contacto a { margin-right: 10px; font-size: 24px; text-decoration: none; }
+  /* Modal */
+  .modal { display: none; position: fixed; z-index: 1000; padding-top: 60px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); }
+  .modal-content { margin: auto; display: block; width: 80%; max-width: 700px; }
+  .modal-caption { margin: auto; display: block; width: 80%; max-width: 700px; text-align: center; color: #fff; padding: 10px 0; }
+  .modal-close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
+  @media screen and (max-width: 700px){ .modal-content { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Animalitos Felices</h1>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section id="inicio">
+  <h2>Bienvenido a Animalitos Felices</h2>
+  <p>Tu tienda de artículos para mascotas, donde encontrarás todo lo que tu amigo peludo necesita.</p>
+</section>
+
+<section id="productos">
+  <h2>Productos</h2>
+  <div class="productos">
+    <img src="https://i.postimg.cc/xJ3BQWw1/1000033208.png" alt="Collar colorido para perro" data-caption="Collar colorido para perro" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/s13tmgWY/1000033210.png" alt="Juguete de peluche para gato" data-caption="Juguete de peluche para gato" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/560DcKp7/1000033211.png" alt="Camita para mascotas pequeña" data-caption="Camita para mascotas pequeña" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/Wh3xRYXb/1000033473.png" alt="Comedero de plástico para perro" data-caption="Comedero de plástico para perro" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/4KC09fZm/1000045740.png" alt="Arnes para mascota ajustable" data-caption="Arnes para mascota ajustable" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/5Ybkss6D/1000045741.png" alt="Juguete interactivo para gato" data-caption="Juguete interactivo para gato" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/14yLB3Fm/1000053404-1.png" alt="Rascador para gatos de tamaño mediano" data-caption="Rascador para gatos de tamaño mediano" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/Wh1cN1pn/1000062606.png" alt="Placa identificativa para collar" data-caption="Placa identificativa para collar" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/nMktfDx9/1000063167.png" alt="Bebedero automático para mascotas" data-caption="Bebedero automático para mascotas" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/Z0chzdmN/1000063170.png" alt="Correa retráctil para perro" data-caption="Correa retráctil para perro" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/F1ZQXLvf/1000063171.png" alt="Juguete de cuerda para masticar" data-caption="Juguete de cuerda para masticar" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/ZBSX1TM4/1000063173.png" alt="Camita acolchada para gato pequeño" data-caption="Camita acolchada para gato pequeño" onclick="openModal(this)">
+    <img src="https://i.postimg.cc/w7wHLsbq/1000063175-2.png" alt="Transportadora para mascotas pequeña" data-caption="Transportadora para mascotas pequeña" onclick="openModal(this)">
+  </div>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <div class="contacto">
+    <a href="https://wa.me/5515864343" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="32">
+    </a>
+    <a href="https://www.facebook.com/D%C3%ADaz-Paco" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" width="32">
+    </a>
+  </div>
+</section>
+
+<!-- Modal para ampliar imagen -->
+<div id="modal" class="modal">
+  <span class="modal-close" onclick="closeModal()">&times;</span>
+  <img class="modal-content" id="modal-img">
+  <div class="modal-caption" id="modal-caption"></div>
+</div>
+
+<script>
+  function openModal(img) {
+    document.getElementById('modal').style.display = 'block';
+    document.getElementById('modal-img').src = img.src;
+    document.getElementById('modal-caption').innerText = img.getAttribute('data-caption');
+  }
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+</script>
+</body>
+    </html>
+    
